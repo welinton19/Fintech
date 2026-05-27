@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/APIFintech/">
+    <Project Path="Fintech/Fintech.csproj" />
+  </Folder>
+  <Folder Name="/FintechBlazor/">
+    <Project Path="Fintech-Front-Blazor/Fintech-Front-Blazor.csproj" />
+  </Folder>
+  <Folder Name="/FintechMobile/">
+    <Project Path="Fintech-Mobile/Fintech-Mobile.csproj" />
+  </Folder>
+  <Folder Name="/NucleaFintech/">
+    <Project Path="Fintech.Application/Fintech.Application.csproj" />
+    <Project Path="Fintech.Domain/Fintech.Domain.csproj" />
+    <Project Path="Fintech.Infrastructure/Fintech.Infrastructure.csproj" />
+  </Folder>
+</Solution>
