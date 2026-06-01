@@ -6,4 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Fintech.Domain\Fintech.Domain.csproj" />
+    <ProjectReference Include="..\Fintech.Infrastructure\Fintech.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

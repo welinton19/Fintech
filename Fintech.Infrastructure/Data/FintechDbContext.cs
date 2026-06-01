@@ -1,9 +1,12 @@
 ﻿using Fintech.Domain.Entities;
+using Fintech.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Fintech.Infrastructure.Data;
 
-public class FintechDbContext : DbContext
+public class FintechDbContext : IdentityDbContext<ApplicationUser, IdentityRole<long>, long>
 {
     public FintechDbContext(DbContextOptions<FintechDbContext> options) : base(options)
     {

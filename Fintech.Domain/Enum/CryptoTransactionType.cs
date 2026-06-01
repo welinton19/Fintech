@@ -1,6 +1,6 @@
 ﻿namespace Fintech.Domain.Enum;
 
-public enum CryptoTransactionType
+public enum _cryptoTransactionRepository
 {
     Buy,
     Sell,

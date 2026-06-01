@@ -1,7 +1,4 @@
 ﻿using Fintech.Domain.Enum;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Fintech.Domain.Entities;
 
@@ -14,25 +11,28 @@ public class CryptoTransaction
     public decimal FiatAmount { get; set; }
     public decimal QuotePrice { get; set; }
     public string FiatCurrency { get; set; }
-    public CryptoTransactionType Type { get; set; }
+    public _cryptoTransactionRepository Type { get; set; }
     public DateOnly ExecutedAt { get; set; }
     public CryptoWallet Wallet { get; set; }
+    
+
 
     public CryptoTransaction()
     {
-        
+
     }
 
     public CryptoTransaction(
-        long id, 
-        long walletId, 
-        long linkedTransactionId, 
-        decimal cryptoAmount, 
-        decimal fiatAmount, 
-        decimal quotePrice, 
+        long id,
+        long walletId,
+        long linkedTransactionId,
+        decimal cryptoAmount,
+        decimal fiatAmount,
+        decimal quotePrice,
         string fiatCurrency,
-        CryptoTransactionType type,
+        _cryptoTransactionRepository type,
         CryptoWallet wallet
+        
         )
     {
         Id = id;
@@ -41,8 +41,9 @@ public class CryptoTransaction
         CryptoAmount = cryptoAmount;
         FiatAmount = fiatAmount;
         QuotePrice = quotePrice;
-        FiatCurrency = fiatCurrency; 
+        FiatCurrency = fiatCurrency;
         Type = type;
         Wallet = wallet;
+        
     }
 }

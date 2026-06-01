@@ -28,6 +28,10 @@ public class User
    
     public string? Phone { get;private set; }
 
+    public ICollection<PixKey> PixKeys { get; set; } = new List<PixKey>();
+    public ICollection<Transaction> Transactions { get; set; } = new List<Transaction>();
+    public ICollection<Acount> Acounts { get; set; } = new List<Acount>();
+
     public User(){}
 
     public static User create(

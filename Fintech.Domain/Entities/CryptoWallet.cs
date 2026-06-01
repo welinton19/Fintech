@@ -11,6 +11,7 @@ public class CryptoWallet
     public string WalletAdress { get; set; }
     public DateOnly CreatedAt { get; set; }
     public User User { get; set; }
+    public ICollection<CryptoTransaction> CryptoTransactions { get; set; } = new List<CryptoTransaction>();
 
     public CryptoWallet()
     {

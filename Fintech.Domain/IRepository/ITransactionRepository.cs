@@ -1,4 +1,6 @@
-﻿using System.Transactions;
+﻿
+
+using Fintech.Domain.Entities;
 
 namespace Fintech.Domain.IRepository;
 
