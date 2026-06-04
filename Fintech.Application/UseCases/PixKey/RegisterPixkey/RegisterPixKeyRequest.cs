@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Fintech.Domain.Enum;
 
-namespace Fintech.Application.UseCases.PixKey.RegisterPixkey
+namespace Fintech.Application.UseCases.PixKey.RegisterPixkey;
+
+public class RegisterPixKeyRequest
 {
-    internal class RegisterPixKeyRequest
-    {
-    }
+    public PixKeyType KeyType { get; set; }
+    public string KeyValue { get; set; }
+    public long UserId { get; set; }
 }

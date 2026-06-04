@@ -14,7 +14,7 @@ public class PixKeyRepository : IPixKeyRepository
         _context = context;
     }
 
-    public async Task<PixKey> CreateAsync(PixKey pk)
+    public async Task<PixKeyEntyti> CreateAsync(PixKeyEntyti pk)
     {
         if (pk == null) { throw new ArgumentNullException(nameof(pk)); }
 
@@ -23,7 +23,7 @@ public class PixKeyRepository : IPixKeyRepository
         return pk;
     }
 
-    public async Task<PixKey> DeleteAsync(long id)
+    public async Task<PixKeyEntyti> DeleteAsync(long id)
     {
         var pk = await _context.PixKeys.FindAsync(id);
         if (pk == null)
@@ -34,17 +34,24 @@ public class PixKeyRepository : IPixKeyRepository
         return pk;
     }
 
-    public async Task<IEnumerable<PixKey>> GetAllPixKeysAsync()
+    public async Task<IEnumerable<PixKeyEntyti>> GetAllPixKeysAsync()
     {
         return await _context.PixKeys.ToListAsync();
     }
 
-    public async Task<PixKey> GetByIdAsync(long id)
+    public async Task<PixKeyEntyti> GetByIdAsync(long id)
     {
         return await _context.PixKeys.FindAsync(id);
     }
 
-    public async Task<PixKey> UpdateAsync(PixKey pk)
+    public async Task<IEnumerable<PixKeyEntyti>> GetByUserIdAsync(long userId)
+    {
+        return await _context.PixKeys
+            .Where(pk => pk.UserId == userId)
+            .ToListAsync();
+    }
+
+    public async Task<PixKeyEntyti> UpdateAsync(PixKeyEntyti pk)
     {
         if (pk == null) { throw new ArgumentNullException(nameof(pk)); }
 

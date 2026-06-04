@@ -2,7 +2,7 @@
 
 namespace Fintech.Domain.Entities;
 
-public class PixKey
+public class PixKeyEntyti
 {
     public long Id { get; set; }
     public long UserId { get; set; }
@@ -12,12 +12,12 @@ public class PixKey
     public DateOnly CreatedAt { get; set; }
     public User User { get; set; }
 
-    public PixKey()
+    public PixKeyEntyti()
     {
         
     }
 
-    public PixKey(
+    public PixKeyEntyti(
         long id, 
         long userId, 
         PixKeyType keyType, 

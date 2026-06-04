@@ -4,9 +4,10 @@ namespace Fintech.Domain.IRepository;
 
 public interface IPixKeyRepository
 {
-    Task<PixKey> CreateAsync(PixKey pk);
-    Task<PixKey> GetByIdAsync(long id);
-    Task<IEnumerable<PixKey>> GetAllPixKeysAsync();
-    Task<PixKey> UpdateAsync(PixKey pk);
-    Task<PixKey> DeleteAsync(long id);
+    Task<PixKeyEntyti> CreateAsync(PixKeyEntyti pk);
+    Task<PixKeyEntyti> GetByIdAsync(long id);
+    Task<IEnumerable<PixKeyEntyti>> GetByUserIdAsync(long userId);
+    Task<IEnumerable<PixKeyEntyti>> GetAllPixKeysAsync();
+    Task<PixKeyEntyti> UpdateAsync(PixKeyEntyti pk);
+    Task<PixKeyEntyti> DeleteAsync(long id);
 }

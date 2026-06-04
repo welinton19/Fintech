@@ -19,7 +19,7 @@ public class FintechDbContext : IdentityDbContext<ApplicationUser, IdentityRole<
 
     public DbSet<Acount> Accounts { get; set; }
     public DbSet<Transaction> Transactions { get; set; }
-    public DbSet<PixKey> PixKeys { get; set; }
+    public DbSet<PixKeyEntyti> PixKeys { get; set; }
     public DbSet<CryptoWallet> CryptoWallets { get; set; }
     public DbSet<CryptoTransaction> CryptoTransactions { get; set; }
     public DbSet<User> Users { get; set; }

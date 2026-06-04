@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace Fintech.Application.UseCases.CryptoWallet.Deposit;
 
-namespace Fintech.Application.UseCases.CryptoWallet.Deposit
+public class DepositRequest
 {
-    internal class DepositRequest
-    {
-    }
+    public long UserId { get; set; }
+    public decimal Amount { get; set; }
+    public string Currency { get; set; } = string.Empty;
 }

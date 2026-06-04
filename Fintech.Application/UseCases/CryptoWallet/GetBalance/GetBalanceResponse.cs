@@ -1,10 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace Fintech.Application.UseCases.CryptoWallet.GetBalance;
 
-namespace Fintech.Application.UseCases.CryptoWallet.GetBalance
+public class GetBalanceResponse
 {
-    internal class GetBalanceResponse
-    {
-    }
+    public long AcountId { get; set; }
+    public decimal Balance { get; set; }
 }

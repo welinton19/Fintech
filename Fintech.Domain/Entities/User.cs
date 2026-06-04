@@ -17,7 +17,7 @@ public class User
     
     public string? Cidade { get;private set; }
   
-    public string? Lagradouro { get;private set; }
+    public string? Logradouro { get;private set; }
     
     public string? Cep { get;private set; }
    
@@ -28,7 +28,7 @@ public class User
    
     public string? Phone { get;private set; }
 
-    public ICollection<PixKey> PixKeys { get; set; } = new List<PixKey>();
+    public ICollection<PixKeyEntyti> PixKeys { get; set; } = new List<PixKeyEntyti>();
     public ICollection<Transaction> Transactions { get; set; } = new List<Transaction>();
     public ICollection<Acount> Acounts { get; set; } = new List<Acount>();
 
@@ -41,7 +41,7 @@ public class User
         string email, 
         DateOnly dataDeNascimento, 
         string cidade, 
-        string lagradouro, 
+        string logradouro, 
         string cep, 
         string estado, 
         string passwordHash, 
@@ -58,7 +58,7 @@ public class User
             Email = email,
             DataDeNascimento = dataDeNascimento,
             Cidade = cidade,
-            Lagradouro = lagradouro,
+            Logradouro = logradouro,
             Cep = cep,
             Estado = estado,
             PasswordHash = passwordHash,
@@ -81,6 +81,44 @@ public class User
             throw new DomainException("O usuário deve ter pelo menos 18 anos de idade.");
     }
 
-    
-    
+    public static User create(string name, 
+        string cpf, 
+        string email, 
+        DateOnly dataDeNascimento, 
+        string cidade, 
+        string logradouro, 
+        string cep, 
+        string estado, 
+        string v)
+    {
+        return create(0, name, cpf, email, dataDeNascimento, cidade, logradouro, cep, estado, v, null);
+    }
+
+    public void Update(string name,
+        string cpf,
+        string email,
+        DateOnly dataDeNascimento,
+        string cidade,
+        string logradouro,
+        string cep,
+        string estado)
+    {
+        ValidarIdadeMinima(dataDeNascimento);
+        Name = name;
+        Cpf = cpf;
+        Email = email;
+        DataDeNascimento = dataDeNascimento;
+        Cidade = cidade;
+        Logradouro = logradouro;
+        Cep = cep;
+        Estado = estado;
+    }
+    public void UpdatePassword(string passwordHash)
+    {
+        PasswordHash = passwordHash;
+    }
+    public void UpdatePhone(string phone)
+    {
+        Phone = phone;
+    } public void UpdateEmail(string email) { Email = email; }
 }

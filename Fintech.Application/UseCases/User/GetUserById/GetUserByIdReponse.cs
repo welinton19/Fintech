@@ -1,10 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace Fintech.Application.UseCases.User.GetUserById;
 
-namespace Fintech.Application.UseCases.User.GetUserById
+public class GetUserByIdReponse
 {
-    internal class GetUserByIdReponse
-    {
-    }
+    public long Id { get; set; }
+    public string Name { get; set; }
+    public string Email { get; set; }
 }

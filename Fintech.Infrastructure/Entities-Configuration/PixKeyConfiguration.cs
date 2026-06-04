@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Fintech.Infrastructure.Entities_Configuration;
 
-public class PixKeyConfiguration : IEntityTypeConfiguration<PixKey>
+public class PixKeyConfiguration : IEntityTypeConfiguration<PixKeyEntyti>
 {
-    public void Configure(EntityTypeBuilder<PixKey> builder)
+    public void Configure(EntityTypeBuilder<PixKeyEntyti> builder)
     {
         builder.HasKey(p => p.Id);
         builder.Property(p => p.KeyType)

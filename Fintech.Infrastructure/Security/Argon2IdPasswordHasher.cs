@@ -1,5 +1,6 @@
 ﻿using Konscious.Security.Cryptography;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using System.Security.Cryptography;
 
 namespace Fintech.Infrastructure.Security;
@@ -12,6 +13,13 @@ public class Argon2IdPasswordHasher<True> : IPasswordHasher<True> where True : c
     private const int MemorySize = 1024 * 64; // Memory cost (64 MB) Dificult Attack of GPU and ASIC
     private const int DegreeOfParallelism = 2; // Degree of parallelism
 
+    private readonly string _pepper;
+
+    public Argon2IdPasswordHasher(IConfiguration configuration)
+    {
+        _pepper = configuration["Security:Pepper"]
+            ?? throw new ArgumentNullException("Security:Pepper");
+    }
 
     public string HashPassword(True user, string password)
     {
@@ -50,15 +58,18 @@ public class Argon2IdPasswordHasher<True> : IPasswordHasher<True> where True : c
         return salt;
     }
 
-    private static byte[] ComputeHash(string password, byte[] salt)
+    private byte[] ComputeHash(string password, byte[] salt)
     {
-        var argon2 = new Argon2id(System.Text.Encoding.UTF8.GetBytes(password))
+        var passwordWithPepper = $"{password}{_pepper}";
+
+        var argon2 = new Argon2id(System.Text.Encoding.UTF8.GetBytes(passwordWithPepper))
         {
             Salt = salt,
             Iterations = Interations,
             MemorySize = MemorySize,
             DegreeOfParallelism = DegreeOfParallelism
         };
+
         return argon2.GetBytes(HashSize);
     }
 }
