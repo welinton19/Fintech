@@ -2,7 +2,9 @@
 
 public class DepositResponse
 {
-    public long UserId { get; set; }
-    public decimal Amount { get; set; }
-    public string Currency { get; set; } = string.Empty;
+    public long WalletId { get; set; }
+    public decimal NovoSaldo { get; set; }
+    public decimal ValorDepositado { get; set; }
+    public string Symbol { get; set; }
+    public DateTime DepositadoEm { get; set; }
 }

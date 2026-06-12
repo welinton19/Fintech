@@ -18,7 +18,7 @@ public class CreateAccountUseCase
             Currency = request.Currency,
             Balance = request.Balance,
             IsActived = request.IsActived,
-            CrateCount = request.CrateCount
+            CrateCount = request.CreateCount
         };
         var createdAccount = await _accountRepository.CreateAsync(account);
         return new CreateAccountResponse

@@ -13,4 +13,7 @@
     <Project Path="Fintech.Domain/Fintech.Domain.csproj" />
     <Project Path="Fintech.Infrastructure/Fintech.Infrastructure.csproj" />
   </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
 </Solution>

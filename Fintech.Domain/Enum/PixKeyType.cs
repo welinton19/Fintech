@@ -2,7 +2,7 @@
 
 public enum PixKeyType
 {
-    Email = 1,
-    Cpf = 2,
-    Phone = 3
+    Email ,
+    Cpf ,
+    Phone 
 }

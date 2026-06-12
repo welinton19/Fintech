@@ -1,4 +1,4 @@
-﻿namespace Fintech.Application.Events;
+﻿namespace Fintech.Domain.Events;
 
 public class PaymentProcessedEvent
 {

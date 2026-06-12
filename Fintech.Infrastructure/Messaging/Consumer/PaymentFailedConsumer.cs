@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Hosting;
+﻿using Fintech.Domain.Events;
+using Microsoft.Extensions.Hosting;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using System.Text;
@@ -54,7 +55,7 @@ public class PaymentFailedConsumer : BackgroundService
         
         Console.WriteLine($"Pagamento falhou:Usuário {evento.UserId} " +
                           $"tentou pagar {evento.FiatAmount} {evento.FiatCurrency}. " +
-                          $"Motivo: {evento.Reason}");
+                          $"Motivo: {evento.FailureReason}");
 
         await Task.CompletedTask;
     }

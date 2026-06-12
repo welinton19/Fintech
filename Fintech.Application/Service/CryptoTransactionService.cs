@@ -1,40 +1,114 @@
 ﻿using Fintech.Application.InterfaceService;
 using Fintech.Application.UseCases.CryptoTransaction;
+using Fintech.Domain.Entities;
 using Fintech.Domain.IRepository;
+using MassTransit.Middleware;
 
 namespace Fintech.Application.Service;
 
 public class CryptoTransactionService : ICryptoTransactionService
 {
-    private readonly ITransactionRepository _transactionRepository;
+    private readonly ICryptoTransactionRepository _cryptoTransactionRepository;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public CryptoTransactionService(ITransactionRepository transactionRepository)
+    public CryptoTransactionService(ICryptoTransactionRepository cryptoTransactionRepository, IUnitOfWork unitOfWork)
     {
-        _transactionRepository = transactionRepository;
+        _cryptoTransactionRepository = cryptoTransactionRepository;
+        _unitOfWork = unitOfWork;
     }
 
-    public Task<CryptoTransactionResponse> CreateCryptoTransactionAsync(CreateCryptoTransactionRequest request)
+    public async Task<CryptoTransactionResponse> CreateCryptoTransactionAsync(CreateCryptoTransactionRequest request)
     {
-        throw new NotImplementedException();
+        var transaction = new CryptoTransaction
+        {
+            WalletId = request.GetHashCode(),
+            CryptoAmount = request.Amount,
+            FiatAmount = request.Amount * request.Price,
+            QuotePrice = request.Price,
+            FiatCurrency = "BTC",
+            Type = Domain.Enum._cryptoTransactionRepository.Buy,
+            LinkedTransactionId = null,
+            ExecutedAt = DateOnly.FromDateTime(DateTime.UtcNow)
+        };
+       
+        return await _cryptoTransactionRepository.CreateAsync(transaction)
+            .ContinueWith(t => new CryptoTransactionResponse
+            {
+                Id = t.Result.Id,
+                CryptoCurrency = request.CryptoCurrency,
+                Amount = request.Amount,
+                Price = request.Price,
+                TransactionDate = DateTime.UtcNow
+            });
+
     }
 
-    public Task<bool> DeleteCryptoTransactionAsync(long id)
+    public async Task<bool> DeleteCryptoTransactionAsync(long id)
     {
-        throw new NotImplementedException();
+        var transaction = await _cryptoTransactionRepository.GetByIdAsync(id);
+        if (transaction == null)
+             throw new InvalidOperationException("Transaction not found.");
+
+         await _cryptoTransactionRepository.DeleteAsync(id);
+         await _unitOfWork.CommitAsync();
+        return true;
+
     }
 
-    public Task<IEnumerable<CryptoTransactionResponse>> GetAllCryptoTransactionsAsync()
+    public async Task<IEnumerable<CryptoTransactionResponse>> GetAllCryptoTransactionsAsync()
     {
-        throw new NotImplementedException();
+        var transactions = await _cryptoTransactionRepository.GetAllCryptoTransactionsAsync();
+        var list = new List<CryptoTransactionResponse>();
+        foreach (var transaction in transactions)
+        {
+            list.Add(new CryptoTransactionResponse
+            {
+                Id = transaction.Id,
+                CryptoCurrency = transaction.FiatCurrency,
+                Amount = transaction.CryptoAmount,
+                Price = transaction.QuotePrice,
+                TransactionDate = transaction.ExecutedAt.ToDateTime(TimeOnly.MinValue)
+            });
+        }
+        return list;
     }
 
-    public Task<CryptoTransactionResponse> GetCryptoTransactionByIdAsync(long id)
+    public async Task<CryptoTransactionResponse> GetCryptoTransactionByIdAsync(long id)
     {
-        throw new NotImplementedException();
+        var transaction = await _cryptoTransactionRepository.GetByIdAsync(id);
+        if (transaction == null)
+            throw new InvalidOperationException("Transaction not found.");
+
+        return new CryptoTransactionResponse
+        {
+            Id = transaction.Id,
+            CryptoCurrency = transaction.FiatCurrency,
+            Amount = transaction.CryptoAmount,
+            Price = transaction.QuotePrice,
+            TransactionDate = transaction.ExecutedAt.ToDateTime(TimeOnly.MinValue)
+        };
     }
 
-    public Task<CryptoTransactionResponse> UpdateCryptoTransactionAsync(UpdateCryptoTransactionRequest request)
+    public async Task<CryptoTransactionResponse> UpdateCryptoTransactionAsync(UpdateCryptoTransactionRequest request)
     {
-        throw new NotImplementedException();
+        var transaction = await _cryptoTransactionRepository.GetByIdAsync(request.Id);
+        if (transaction == null)
+            throw new InvalidOperationException("Transaction not found.");
+
+        // Update the transaction properties based on the request
+        transaction.CryptoAmount = request.Amount;
+        transaction.QuotePrice = request.Price;
+
+        await _cryptoTransactionRepository.UpdateAsync(transaction);
+        await _unitOfWork.CommitAsync();
+
+        return new CryptoTransactionResponse
+        {
+            Id = transaction.Id,
+            CryptoCurrency = transaction.FiatCurrency,
+            Amount = transaction.CryptoAmount,
+            Price = transaction.QuotePrice,
+            TransactionDate = transaction.ExecutedAt.ToDateTime(TimeOnly.MinValue)
+        };
     }
 }

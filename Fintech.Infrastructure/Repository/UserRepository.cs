@@ -37,9 +37,9 @@ public class UserRepository : IUserRepository
         return await _context.Users.ToListAsync();
     }
 
-    public Task<User> GetByCpfAsync(string cpf)
+    public async Task<User> GetByCpfAsync(string cpf)
     {
-        throw new NotImplementedException();
+        return await _context.Users.FirstOrDefaultAsync(u => u.Cpf == cpf);
     }
 
     public async Task<User> GetByEmailAsync(string email)

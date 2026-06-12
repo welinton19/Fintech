@@ -1,4 +1,4 @@
-﻿namespace Fintech.Application.Events;
+﻿namespace Fintech.Domain.Events;
 
 public class PaymentFailedEvent
 {
@@ -7,4 +7,5 @@ public class PaymentFailedEvent
     public string FiatCurrency { get; set; }
     public decimal CryptoAmount { get; set; }
     public DateTime FailedAt { get; set; }
+    public string FailureReason { get; set; }
 }

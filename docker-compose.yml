@@ -1,0 +1,6 @@
+services:
+  fintech-front-blazor:
+    image: ${DOCKER_REGISTRY-}fintechfrontblazor
+    build:
+      context: .
+      dockerfile: Fintech-Front-Blazor/Dockerfile

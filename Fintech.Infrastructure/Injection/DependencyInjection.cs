@@ -25,6 +25,7 @@ public static class DependencyInjection
         services.AddScoped<IUserRepository,UserRepository>();
         services.AddScoped<ITransactionRepository,TransactionRepository>();
         services.AddScoped<ICryptoTransactionRepository,CryptoTransactionRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 
         return services;

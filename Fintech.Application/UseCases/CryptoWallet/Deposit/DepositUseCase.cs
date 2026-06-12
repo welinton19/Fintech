@@ -1,17 +1,46 @@
-﻿namespace Fintech.Application.UseCases.CryptoWallet.Deposit;
+﻿using Fintech.Domain.IRepository;
+
+namespace Fintech.Application.UseCases.CryptoWallet.Deposit;
 
 public class DepositUseCase
 {
-    public DepositResponse Execute(DepositRequest request)
+    private readonly ICryptoWalletRepository _cryptoWalletRepository;
+    private readonly IUnitOfWork _unitOfWork;
+
+    public DepositUseCase(
+        ICryptoWalletRepository cryptoWalletRepository,
+        IUnitOfWork unitOfWork)
     {
-        // Here you would typically have logic to interact with your data layer,
-        // validate the request, and perform the deposit operation.
-        // For this example, we'll just return a response based on the request.
+        _cryptoWalletRepository = cryptoWalletRepository;
+        _unitOfWork = unitOfWork;
+    }
+
+    public async Task<DepositResponse> ExecuteAsync(DepositRequest request)
+    {
+        
+        var wallet = await _cryptoWalletRepository.GetByIdAsync(request.WalletId);
+        if (wallet == null)
+            throw new KeyNotFoundException("Carteira não encontrada.");
+
+        
+        if (request.Amount <= 0)
+            throw new ArgumentException("Valor do depósito deve ser maior que zero.");
+
+        
+        wallet.Balance += request.Amount;
+
+        
+        await _cryptoWalletRepository.UpdateAsync(wallet);
+        await _unitOfWork.CommitAsync();
+
+      
         return new DepositResponse
         {
-            UserId = request.UserId,
-            Amount = request.Amount,
-            Currency = request.Currency
+            WalletId = wallet.Id,
+            NovoSaldo = wallet.Balance,
+            ValorDepositado = request.Amount,
+            Symbol = wallet.Symbol,
+            DepositadoEm = DateTime.UtcNow
         };
     }
 }

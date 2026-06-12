@@ -5,28 +5,28 @@ namespace Fintech.Domain.Entities;
 
 public class User
 {
-    public long Id { get;private set; }
+    public long Id { get; set; }
    
-    public string? Name { get;private set; }
+    public string? Name { get; set; }
     
-    public string? Cpf  { get;private set; }
+    public string? Cpf  { get;set; }
    
-    public string? Email { get;private set; }
+    public string? Email { get; set; }
    
-    public DateOnly DataDeNascimento { get;private set; }
+    public DateOnly DataDeNascimento { get; set; }
     
-    public string? Cidade { get;private set; }
+    public string? Cidade { get; set; }
   
-    public string? Logradouro { get;private set; }
+    public string? Logradouro { get; set; }
     
-    public string? Cep { get;private set; }
+    public string? Cep { get; set; }
    
-    public string? Estado { get;private set; }
+    public string? Estado { get; set; }
 
     
-    public string? PasswordHash { get;private set; }
+    public string? PasswordHash { get; set; }
    
-    public string? Phone { get;private set; }
+    public string? Phone { get; set; }
 
     public ICollection<PixKeyEntyti> PixKeys { get; set; } = new List<PixKeyEntyti>();
     public ICollection<Transaction> Transactions { get; set; } = new List<Transaction>();
@@ -89,9 +89,10 @@ public class User
         string logradouro, 
         string cep, 
         string estado, 
-        string v)
+        string passwordHash,
+        string phone)
     {
-        return create(0, name, cpf, email, dataDeNascimento, cidade, logradouro, cep, estado, v, null);
+        return create(0, name, cpf, email, dataDeNascimento, cidade, logradouro, cep, estado, passwordHash, phone);
     }
 
     public void Update(string name,

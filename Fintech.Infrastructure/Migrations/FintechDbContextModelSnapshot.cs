@@ -130,7 +130,7 @@ namespace Fintech.Infrastructure.Migrations
                     b.ToTable("CryptoWallets");
                 });
 
-            modelBuilder.Entity("Fintech.Domain.Entities.PixKey", b =>
+            modelBuilder.Entity("Fintech.Domain.Entities.PixKeyEntyti", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -239,7 +239,7 @@ namespace Fintech.Infrastructure.Migrations
                     b.Property<string>("Estado")
                         .HasColumnType("text");
 
-                    b.Property<string>("Lagradouro")
+                    b.Property<string>("Logradouro")
                         .HasColumnType("text");
 
                     b.Property<string>("Name")
@@ -504,7 +504,7 @@ namespace Fintech.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Fintech.Domain.Entities.PixKey", b =>
+            modelBuilder.Entity("Fintech.Domain.Entities.PixKeyEntyti", b =>
                 {
                     b.HasOne("Fintech.Domain.Entities.User", "User")
                         .WithMany("PixKeys")

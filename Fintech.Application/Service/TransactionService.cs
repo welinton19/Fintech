@@ -2,6 +2,8 @@
 using Fintech.Application.UseCases.Payment.Processarpagamento;
 using Fintech.Application.UseCases.Transactio;
 using Fintech.Application.UseCases.Transactio.Update;
+using Fintech.Domain.Entities;
+using Fintech.Domain.Enum;
 using Fintech.Domain.IRepository;
 
 namespace Fintech.Application.Service;
@@ -9,38 +11,147 @@ namespace Fintech.Application.Service;
 public class TransactionService : ITransactionService
 {
     private readonly ITransactionRepository _transactionRepository;
-    public TransactionService(ITransactionRepository transactionRepository)
+    private readonly IUnitOfWork _unitOfWork;
+
+    public TransactionService(
+        ITransactionRepository transactionRepository,
+        IUnitOfWork unitOfWork)
     {
         _transactionRepository = transactionRepository;
+        _unitOfWork = unitOfWork;
     }
 
-    public Task<string> CreateTransactionAsync(long fromAccountId, long toAccountId, decimal amount)
+    public async Task<CreateTransactionResponse> CreateTransactionAsync(CreateTransactionRequest request)
     {
-        throw new NotImplementedException();
+        
+        var transaction = new Transaction
+        {
+            
+            Amount = request.Amount,
+            Currency = "BRL",
+            Type = TypeTransaction.Debit,
+            Status = TransactionStatus.Pending,
+            DescriptionTransation = $"Transferência para conta {request.ToAccountId}",
+            DateTransation = DateTime.UtcNow
+        };
+
+        await _transactionRepository.CreateAsync(transaction);
+        await _unitOfWork.CommitAsync();
+
+        return new CreateTransactionResponse
+        {
+            Id = transaction.Id
+        };
     }
 
-    public Task<bool> DeleteTransactionAsync(long transactionId)
+    public async Task<bool> DeleteTransactionAsync(long transactionId)
     {
-        throw new NotImplementedException();
+        var transaction = await _transactionRepository.GetByIdAsync(transactionId);
+        if (transaction == null)
+            throw new KeyNotFoundException("Transação não encontrada.");
+
+        await _transactionRepository.DeleteAsync(transactionId);
+        await _unitOfWork.CommitAsync();
+        return true;
     }
 
-    public Task<IEnumerable<TransactionResponse>> GetAllTransactionsAsync()
+    public async Task<IEnumerable<TransactionResponse>> GetAllTransactionsAsync()
     {
-        throw new NotImplementedException();
+        var transactions = await _transactionRepository.GetAllTransactionsAsync();
+        var list = new List<TransactionResponse>();
+        foreach (var transaction in transactions)
+        {
+            list.Add(new TransactionResponse
+            {
+                Id = transaction.Id,
+                AccountId = transaction.AcountId,
+                Amount = transaction.Amount,
+                Currency = transaction.Currency,
+                Type = transaction.Type.ToString(),
+                Status = transaction.Status.ToString(),
+                Description = transaction.DescriptionTransation,
+                CreatedAt = transaction.DateTransation
+            });
+        }
+        return list;
     }
 
-    public Task<TransactionResponse> GetTransactionByIdAsync(long transactionId)
+    public async Task<TransactionResponse> GetTransactionByIdAsync(long transactionId)
     {
-        throw new NotImplementedException();
+        var transaction = await _transactionRepository.GetByIdAsync(transactionId);
+        if (transaction == null)
+            throw new KeyNotFoundException("Transação não encontrada.");
+
+        return new TransactionResponse
+        {
+            Id = transaction.Id,
+            AccountId = transaction.AcountId,
+            Amount = transaction.Amount,
+            Currency = transaction.Currency,
+            Type = transaction.Type.ToString(),
+            Status = transaction.Status.ToString(),
+            Description = transaction.DescriptionTransation,
+            CreatedAt = transaction.DateTransation
+        };
     }
 
-    public Task<ProcessarPagamentoResponse> ProcessarPagamentoAsync(ProcessarPagamentoRequest request)
+    public async Task<ProcessarPagamentoResponse> ProcessarPagamentoAsync(
+        ProcessarPagamentoRequest request)
     {
-        throw new NotImplementedException();
+        
+        var quotePrice = 350000m; 
+
+        var cryptoAmount = request.Amount / quotePrice;
+
+        var transaction = new Transaction
+        {
+            AcountId = request.UserId,
+            Amount = request.Amount,
+            Currency = request.Currency,
+            Type = TypeTransaction.Debit,
+            Status = TransactionStatus.Completed,
+            DescriptionTransation = request.Description,
+            DateTransation = DateTime.UtcNow
+        };
+
+        await _transactionRepository.CreateAsync(transaction);
+        await _unitOfWork.CommitAsync();
+
+        return new ProcessarPagamentoResponse
+        {
+            TransactionId = transaction.Id,
+            Amount = request.Amount,
+            Currency = request.Currency,
+            CryptoAmount = cryptoAmount,
+            QuotePrice = quotePrice,
+            Status = "Completed",
+            ExecutedAt = DateOnly.FromDateTime(transaction.DateTransation),
+        };
     }
 
-    public Task<TransactionResponse> UpdateTransactionAsync(UpdateTransactionRequest request)
+    public async Task<TransactionResponse> UpdateTransactionAsync(
+        UpdateTransactionRequest request)
     {
-        throw new NotImplementedException();
+        var transaction = await _transactionRepository.GetByIdAsync(request.Id);
+        if (transaction == null)
+            throw new KeyNotFoundException("Transação não encontrada.");
+
+        transaction.DescriptionTransation = request.Description;
+        transaction.Status = Enum.Parse<TransactionStatus>(request.Status);
+
+        await _transactionRepository.UpdateAsync(transaction);
+        await _unitOfWork.CommitAsync();
+
+        return new TransactionResponse
+        {
+            Id = transaction.Id,
+            AccountId = transaction.AcountId,
+            Amount = transaction.Amount,
+            Currency = transaction.Currency,
+            Type = transaction.Type.ToString(),
+            Status = transaction.Status.ToString(),
+            Description = transaction.DescriptionTransation,
+            CreatedAt = transaction.DateTransation
+        };
     }
 }

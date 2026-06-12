@@ -7,5 +7,5 @@ public class CreateAccountRequest
     public string Currency { get; set; }
     public decimal Balance { get; set; }
     public bool IsActived { get; set; }
-    public DateOnly CrateCount { get; set; }
+    public DateOnly CreateCount { get; set; }
 }

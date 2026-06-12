@@ -1,6 +1,7 @@
 using Fintech.Application.Auth;
 using Fintech.Application.InterfaceService;
 using Fintech.Application.Service;
+using Fintech.Hnadler.fintechHnadler;
 using Fintech.Infrastructure.Data;
 using Fintech.Infrastructure.Identity;
 using Fintech.Infrastructure.Injection;
@@ -10,6 +11,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi;
 using RabbitMQ.Client;
 using Scalar.AspNetCore;
 using System.Text;
@@ -17,12 +19,30 @@ using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
-builder.Services.AddOpenApi(); 
+builder.Services.AddOpenApi(options =>
+{
+    options.AddDocumentTransformer((document, context, ct) =>
+    {
+        document.Components ??= new();
+        document.Components.SecuritySchemes = new Dictionary<string, IOpenApiSecurityScheme>
+        {
+            ["Bearer"] = new OpenApiSecurityScheme
+            {
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Description = "Insira o token JWT"
+            }
+        };
+        return Task.CompletedTask;
+    });
+});
 
 // JWT
 var jwtSettings = builder.Configuration
     .GetSection("JwtSettings")
-    .Get<JwtSettings>();
+    .Get<JwtSettings>()
+        ?? throw new InvalidOperationException("JWT settings are not configured properly.");
 builder.Services.AddSingleton(jwtSettings);
 
 builder.Services.AddAuthentication(options =>
@@ -69,24 +89,31 @@ builder.Services.AddScoped<IPixKeyService, PixKeyService>();
 builder.Services.AddScoped<ICryptoTransactionService, CryptoTransactionService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 
+
+builder.Services.AddScoped<IPasswordService, PasswordService>();
+
 builder.Services.AddScoped<IPasswordHasher<ApplicationUser>,
     Argon2IdPasswordHasher<ApplicationUser>>();
 
-//BackgroundSrvice
-builder.Services.AddHostedService<PaymentProcessedConsumer>();
-builder.Services.AddHostedService<PaymentFailedConsumer>();
+//Handler
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<FintechExceptionHandler>();
 
-//Conexão RabbitMQ
-builder.Services.AddSingleton<IConnection>(sp =>
-{
-    var factory = new ConnectionFactory
-    {
-        HostName = builder.Configuration["RabbitMQ:Host"] ?? "localhost",
-        UserName = builder.Configuration["RabbitMQ:User"] ?? "guest",
-        Password = builder.Configuration["RabbitMQ:Password"] ?? "guest"
-    };
-    return factory.CreateConnectionAsync().GetAwaiter().GetResult();
-});
+//BackgroundSrvice
+//builder.Services.AddHostedService<PaymentProcessedConsumer>();
+//builder.Services.AddHostedService<PaymentFailedConsumer>();
+
+////Conexão RabbitMQ
+//builder.Services.AddSingleton<IConnection>(sp =>
+//{
+//    var factory = new ConnectionFactory
+//    {
+//        HostName = builder.Configuration["RabbitMQ:Host"] ?? "localhost",
+//        UserName = builder.Configuration["RabbitMQ:User"] ?? "guest",
+//        Password = builder.Configuration["RabbitMQ:Password"] ?? "guest"
+//    };
+//    return factory.CreateConnectionAsync().GetAwaiter().GetResult();
+//});
 
 var app = builder.Build();
 
@@ -101,5 +128,7 @@ app.UseCors("AllowAll");
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseExceptionHandler();
 app.MapControllers();
 app.Run();
+

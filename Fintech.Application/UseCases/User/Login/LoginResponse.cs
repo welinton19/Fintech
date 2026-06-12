@@ -7,4 +7,6 @@ public class LoginResponse
     public DateTime ExpiresAt { get; set; }
     public long UserId { get; set; }
     public string Name { get; set; }
+    public string Email { get; set; }
+    public string PasswordHash { get; set; }
 }

@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Hosting;
+﻿using Fintech.Domain.Events;
+using Microsoft.Extensions.Hosting;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using System.Text;
@@ -54,7 +55,7 @@ public class PaymentProcessedConsumer : BackgroundService
 
     private async Task ProcessarAsync(PaymentProcessedEvent evento)
     {
-        /
+        
         Console.WriteLine($"Pagamento processado:Usuário {evento.UserId} " +
                           $"pagou {evento.FiatAmount} {evento.FiatCurrency} " +
                           $"usando {evento.CryptoAmount} BTC");

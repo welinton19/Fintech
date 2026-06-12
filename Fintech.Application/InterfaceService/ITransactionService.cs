@@ -6,7 +6,7 @@ namespace Fintech.Application.InterfaceService;
 
 public interface ITransactionService
 {
-    Task<string> CreateTransactionAsync(long fromAccountId, long toAccountId, decimal amount);
+    Task<CreateTransactionResponse> CreateTransactionAsync(CreateTransactionRequest request);
 
 
     Task<ProcessarPagamentoResponse> ProcessarPagamentoAsync(ProcessarPagamentoRequest request);

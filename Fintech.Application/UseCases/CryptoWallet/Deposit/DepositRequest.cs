@@ -2,7 +2,10 @@
 
 public class DepositRequest
 {
-    public long UserId { get; set; }
+    public long WalletId { get; set; }
     public decimal Amount { get; set; }
-    public string Currency { get; set; } = string.Empty;
+    public decimal Balance { get; set; }
+   public string Currency { get; set; }
+    public string Symbol { get; set; }
+
 }

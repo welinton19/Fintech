@@ -1,5 +1,5 @@
 ﻿using Fintech.Application.UseCases.User.Login;
-using Fintech.Domain.Entities;
+
 
 namespace Fintech.Application.InterfaceService;
 

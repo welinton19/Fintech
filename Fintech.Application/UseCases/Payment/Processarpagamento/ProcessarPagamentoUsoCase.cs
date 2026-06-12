@@ -47,7 +47,7 @@ public class ProcessarPagamentoUsoCase
         await _cryptoWalletRepository.UpdateAsync(wallet);
 
         // 5 — Registra a transação cripto
-        var cryptoTransaction = new CryptoTransaction
+        var cryptoTransaction = new Domain.Entities.CryptoTransaction
         {
             WalletId = wallet.Id,
             CryptoAmount = cryptoAmount,
