@@ -7,6 +7,7 @@ using Fintech.Infrastructure.Identity;
 using Fintech.Infrastructure.Injection;
 using Fintech.Infrastructure.Messaging.Consumer;
 using Fintech.Infrastructure.Security;
+using Fintech.SerializeDate;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -18,7 +19,10 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(options => 
+{
+    options.JsonSerializerOptions.Converters.Add(new DateOnlyJsonConverter());
+});
 builder.Services.AddOpenApi(options =>
 {
     options.AddDocumentTransformer((document, context, ct) =>

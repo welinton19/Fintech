@@ -44,7 +44,7 @@ public class TransactionController : ControllerBase
         return Ok(transactions);
     }
 
-    [HttpPut("atualizar{id}")]
+    [HttpPut("atualizar/{id}")]
     public async Task<IActionResult> UpdateTransaction([FromBody] UpdateTransactionRequest request)
     {
         var updatedTransaction = await _transactionService.UpdateTransactionAsync(request);

@@ -15,7 +15,7 @@ public class TransactionUseCase
     {
         var transaction = new Domain.Entities.Transaction
         {
-            AcountId = request.AcountId,
+            AcountId = request.fromAcountId,
             Amount = request.Amount,
             DateTransation = DateTime.UtcNow,
             DescriptionTransation = request.Description,

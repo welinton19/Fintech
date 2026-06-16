@@ -23,6 +23,7 @@ public class AccountService : IAccountService
         {
             UserId = request.UserId,
             Currency = request.Currency,
+            Balance = request.Balance,
             IsActived = request.IsActived,
             CrateCount = DateOnly.FromDateTime(DateTime.UtcNow)
         };

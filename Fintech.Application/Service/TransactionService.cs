@@ -11,22 +11,33 @@ namespace Fintech.Application.Service;
 public class TransactionService : ITransactionService
 {
     private readonly ITransactionRepository _transactionRepository;
+    private readonly IAcountRepository _acountRepository;
     private readonly IUnitOfWork _unitOfWork;
 
     public TransactionService(
         ITransactionRepository transactionRepository,
-        IUnitOfWork unitOfWork)
+        IUnitOfWork unitOfWork,
+        IAcountRepository acountRepository)
     {
         _transactionRepository = transactionRepository;
         _unitOfWork = unitOfWork;
+        _acountRepository = acountRepository;
     }
 
     public async Task<CreateTransactionResponse> CreateTransactionAsync(CreateTransactionRequest request)
     {
+
+        //var account = await _acountRepository.GetByIdAsync(fromAcountId);
+        //if(account == null)
+        //    throw new KeyNotFoundException($"Conta {fromAcountId} não encontrada.");
+
         
+
         var transaction = new Transaction
         {
             
+            Id = request.fromAcountId,
+            AcountId = request.ToAccountId,
             Amount = request.Amount,
             Currency = "BRL",
             Type = TypeTransaction.Debit,
