@@ -3,7 +3,7 @@
     <Project Path="Fintech/Fintech.csproj" />
   </Folder>
   <Folder Name="/FintechBlazor/">
-    <Project Path="Fintech-Front-Blazor/Fintech-Front-Blazor.csproj" />
+    <Project Path="../Fintech-Blazor/Fintech-Blazor.csproj" Id="5d8694a4-a6ab-4e7c-a6b9-67a17ac6823f" />
   </Folder>
   <Folder Name="/FintechMobile/">
     <Project Path="Fintech-Mobile/Fintech-Mobile.csproj" />
