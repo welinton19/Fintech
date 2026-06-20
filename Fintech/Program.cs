@@ -104,20 +104,20 @@ builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<FintechExceptionHandler>();
 
 //BackgroundSrvice
-//builder.Services.AddHostedService<PaymentProcessedConsumer>();
-//builder.Services.AddHostedService<PaymentFailedConsumer>();
+builder.Services.AddHostedService<PaymentProcessedConsumer>();
+builder.Services.AddHostedService<PaymentFailedConsumer>();
 
-////Conexão RabbitMQ
-//builder.Services.AddSingleton<IConnection>(sp =>
-//{
-//    var factory = new ConnectionFactory
-//    {
-//        HostName = builder.Configuration["RabbitMQ:Host"] ?? "localhost",
-//        UserName = builder.Configuration["RabbitMQ:User"] ?? "guest",
-//        Password = builder.Configuration["RabbitMQ:Password"] ?? "guest"
-//    };
-//    return factory.CreateConnectionAsync().GetAwaiter().GetResult();
-//});
+//Conexão RabbitMQ
+builder.Services.AddSingleton<IConnection>(sp =>
+{
+    var factory = new ConnectionFactory
+    {
+        HostName = builder.Configuration["RabbitMQ:Host"] ?? "localhost",
+        UserName = builder.Configuration["RabbitMQ:User"] ?? "guest",
+        Password = builder.Configuration["RabbitMQ:Password"] ?? "guest"
+    };
+    return factory.CreateConnectionAsync().GetAwaiter().GetResult();
+});
 
 var app = builder.Build();
 
