@@ -16,4 +16,6 @@
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>
+  <Project Path="Fintech.AppHost/Fintech.AppHost.csproj" Id="2df6813e-39c8-47ba-8f7d-59558bf9e54c" />
+  <Project Path="Fintech.ServiceDefaults/Fintech.ServiceDefaults.csproj" />
 </Solution>

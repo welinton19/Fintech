@@ -19,6 +19,8 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddServiceDefaults();
+
 builder.Services.AddControllers().AddJsonOptions(options => 
 {
     options.JsonSerializerOptions.Converters.Add(new DateOnlyJsonConverter());
@@ -120,6 +122,8 @@ builder.Services.AddSingleton<IConnection>(sp =>
 });
 
 var app = builder.Build();
+
+app.MapDefaultEndpoints();
 
 app.MapOpenApi();
 app.MapScalarApiReference(options =>

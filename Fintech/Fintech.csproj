@@ -22,6 +22,7 @@
     <ProjectReference Include="..\Fintech.Application\Fintech.Application.csproj" />
     <ProjectReference Include="..\Fintech.Domain\Fintech.Domain.csproj" />
     <ProjectReference Include="..\Fintech.Infrastructure\Fintech.Infrastructure.csproj" />
+    <ProjectReference Include="..\Fintech.ServiceDefaults\Fintech.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>
