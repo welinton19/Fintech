@@ -1,9 +1,12 @@
+using Fintech_Mobile.ViewModels;
+
 namespace Fintech_Mobile.Views;
 
-public partial class Login : ContentPage
+public partial class LoginPage : ContentPage
 {
-	public Login()
+	public LoginPage(LoginViewModel viewModel)
 	{
 		InitializeComponent();
+		BindingContext = viewModel;
 	}
 }

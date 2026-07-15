@@ -1,11 +1,148 @@
-<ContentPage x:Class="Fintech_Mobile.Views.Login"
-             Title="Login">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
-    
-    
+<ContentPage
+    x:Class="Fintech_Mobile.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Login"
+    BackgroundColor="#0f172a">
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="32"
+            Spacing="0"
+            VerticalOptions="Center">
+
+            <VerticalStackLayout
+                Margin="0,0,0,40"
+                HorizontalOptions="Center"
+                Spacing="0">
+                <Label
+                    FontSize="56"
+                    HorizontalOptions="Center"
+                    Text="💸" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="32"
+                    HorizontalOptions="Center"
+                    Text="FinTech"
+                    TextColor="White" />
+                <Label
+                    FontSize="14"
+                    HorizontalOptions="Center"
+                    Text="Acesse sua conta"
+                    TextColor="#94a3b8" />
+            </VerticalStackLayout>
+
+
+            <Border
+                Margin="0,0,0,24"
+                Padding="24"
+                BackgroundColor="#1e293b"
+                Stroke="#334155"
+                StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="20">
+
+                    <!--  Email  -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            FontSize="13"
+                            Text="E-mail"
+                            TextColor="#94a3b8" />
+                        <Border
+                            Padding="14,12"
+                            BackgroundColor="#0f172a"
+                            Stroke="#334155"
+                            StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry
+                                BackgroundColor="Transparent"
+                                Keyboard="Email"
+                                Placeholder="email@exemplo.com"
+                                PlaceholderColor="#475569"
+                                Text="{Binding Email}"
+                                TextColor="White" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!--  Senha  -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            FontSize="13"
+                            Text="Senha"
+                            TextColor="#94a3b8" />
+                        <Border
+                            Padding="14,12"
+                            BackgroundColor="#0f172a"
+                            Stroke="#334155"
+                            StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry
+                                BackgroundColor="Transparent"
+                                IsPassword="True"
+                                Placeholder="••••••••"
+                                PlaceholderColor="#475569"
+                                Text="{Binding Password}"
+                                TextColor="White" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!--  Mensagem de erro  -->
+                    <Label
+                        FontSize="13"
+                        HorizontalOptions="Center"
+                        IsVisible="{Binding HasError}"
+                        Text="{Binding ErrorMessage}"
+                        TextColor="#f87171" />
+
+                    <!--  Botão Login  -->
+                    <Button
+                        BackgroundColor="#00d4ff"
+                        Command="{Binding LoginCommand}"
+                        CornerRadius="8"
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        HeightRequest="52"
+                        Text="Entrar"
+                        TextColor="White" />
+
+                    <!--  Loading  -->
+                    <ActivityIndicator
+                        HorizontalOptions="Center"
+                        IsRunning="{Binding IsLoading}"
+                        IsVisible="{Binding IsLoading}"
+                        Color="#00d4ff" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  Link cadastro  -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                <Label
+                    FontSize="13"
+                    Text="Não tem cadastro?"
+                    TextColor="#94a3b8"
+                    VerticalOptions="Center" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="13"
+                    Text="Cadastre-se"
+                    TextColor="#00d4ff"
+                    VerticalOptions="Center">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavegarCadastroCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+
 </ContentPage>

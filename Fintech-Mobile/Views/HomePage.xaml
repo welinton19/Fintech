@@ -1,9 +1,67 @@
-<ContentPage x:Class="Fintech_Mobile.Views.Home"
-             Title="Home">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Fintech_Mobile.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Home"
+    BackgroundColor="#0f172a">
+
+    <ScrollView>
+        <HorizontalStackLayout Margin="5" Spacing="10">
+            <Border
+                Padding="20"
+                BackgroundColor="#1e293b"
+                HeightRequest="150"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="0"
+                WidthRequest="150">
+
+                <VerticalStackLayout>
+
+                    <Label
+                        FontSize="Medium"
+                        Text="Account Balance"
+                        TextColor="White" />
+
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="Large"
+                        Text="$5,000.00"
+                        TextColor="White" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+            <Border
+                Padding="20"
+                BackgroundColor="#1e293b"
+                HeightRequest="150"
+                StrokeShape="RoundRectangle 10"
+                StrokeThickness="0"
+                WidthRequest="150">
+
+                <VerticalStackLayout>
+
+                    <Label
+                        FontSize="Medium"
+                        Text="Recent Transactions"
+                        TextColor="White" />
+
+                    <Label
+                        FontSize="Small"
+                        Text="$200.00 - Grocery Store"
+                        TextColor="White" />
+
+                    <Label
+                        FontSize="Small"
+                        Text="$50.00 - Gas Station"
+                        TextColor="White" />
+
+                </VerticalStackLayout>
+
+            </Border>
+        </HorizontalStackLayout>
+    </ScrollView>
+
 </ContentPage>
