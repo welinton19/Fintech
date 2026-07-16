@@ -8,6 +8,7 @@
 
             Routing.RegisterRoute("LoginPage", typeof(Views.LoginPage));
             Routing.RegisterRoute("HomePage", typeof(Views.HomePage));
+            Routing.RegisterRoute("TransactionPage", typeof(Views.TransactionPage));
         }
     }
 }

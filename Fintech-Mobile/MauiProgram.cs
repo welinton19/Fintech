@@ -18,8 +18,10 @@ namespace Fintech_Mobile
                 });
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<HomePage>();
+            builder.Services.AddTransient<TransactionPage>();
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<HomeViewModel>();
+            builder.Services.AddTransient<TransactionViewModel>();
 
 
 #if DEBUG

@@ -18,4 +18,10 @@
         Route="HomePage" />
 
 
+
+    <ShellContent
+        Title="Transaction"
+        ContentTemplate="{DataTemplate views:TransactionPage}"
+        Route="TransactionPage" />
+
 </Shell>

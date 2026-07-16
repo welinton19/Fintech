@@ -1,11 +1,283 @@
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Fintech_Mobile.Views.TransactionPage"
-             Title="TransactionPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Fintech_Mobile.Views.TransactionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title=""
+    BackgroundColor="#0f172a">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0" Padding="24">
+
+            <!-- Header -->
+            <Grid Margin="0,48,0,32">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Botão voltar -->
+                <Border Grid.Column="0"
+                        BackgroundColor="#1e293b"
+                        HeightRequest="40"
+                        WidthRequest="40"
+                        StrokeThickness="0"
+                        Margin="0,0,16,0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding VoltarCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label Text="←"
+                           TextColor="White"
+                           FontSize="18"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="2">
+                    <Label Text="Nova Transação"
+                           TextColor="White"
+                           FontSize="20"
+                           FontAttributes="Bold" />
+                    <Label Text="Transferir fundos"
+                           TextColor="#94a3b8"
+                           FontSize="13" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Toggle BRL / Crypto -->
+            <Grid Margin="0,0,0,24"
+                  ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- BRL -->
+                <Border Grid.Column="0"
+                        Padding="16,12"
+                        StrokeThickness="2">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelecionarBRLCommand}" />
+                    </Border.GestureRecognizers>
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border"
+                                     Binding="{Binding TipoBRL}"
+                                     Value="True">
+                            <Setter Property="BackgroundColor" Value="#0f3460" />
+                            <Setter Property="Stroke" Value="#00d4ff" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border"
+                                     Binding="{Binding TipoBRL}"
+                                     Value="False">
+                            <Setter Property="BackgroundColor" Value="#1e293b" />
+                            <Setter Property="Stroke" Value="#334155" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                        <Label Text="💵"
+                               FontSize="24"
+                               HorizontalOptions="Center" />
+                        <Label Text="BRL"
+                               TextColor="White"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Crypto -->
+                <Border Grid.Column="1"
+                        Padding="16,12"
+                        StrokeThickness="2">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelecionarCryptoCommand}" />
+                    </Border.GestureRecognizers>
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border"
+                                     Binding="{Binding TipoBRL}"
+                                     Value="False">
+                            <Setter Property="BackgroundColor" Value="#1a1a0f" />
+                            <Setter Property="Stroke" Value="#f7931a" />
+                        </DataTrigger>
+                        <DataTrigger TargetType="Border"
+                                     Binding="{Binding TipoBRL}"
+                                     Value="True">
+                            <Setter Property="BackgroundColor" Value="#1e293b" />
+                            <Setter Property="Stroke" Value="#334155" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="4">
+                        <Label Text="₿"
+                               FontSize="24"
+                               TextColor="#f7931a"
+                               HorizontalOptions="Center" />
+                        <Label Text="Bitcoin"
+                               TextColor="White"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Card formulário -->
+            <Border BackgroundColor="#1e293b"
+                    Padding="20"
+                    StrokeThickness="0"
+                    Margin="0,0,0,16">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- Saldo disponível -->
+                    <Grid BackgroundColor="#0f172a"
+                          Padding="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroupList>
+                                <VisualStateGroup>
+                                    <VisualState Name="Normal" />
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </VisualStateManager.VisualStateGroups>
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="Saldo Disponível"
+                                   TextColor="#94a3b8"
+                                   FontSize="12" />
+                            <Label Text="{Binding SaldoDisponivel}"
+                                   TextColor="#00d4ff"
+                                   FontSize="18"
+                                   FontAttributes="Bold" />
+                        </VerticalStackLayout>
+
+                        <Label Grid.Column="1"
+                               Text="{Binding SimboloMoeda}"
+                               TextColor="#94a3b8"
+                               FontSize="24"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- Conta destino -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Conta Destino"
+                               TextColor="#94a3b8"
+                               FontSize="13" />
+                        <Border BackgroundColor="#0f172a"
+                                Stroke="#334155"
+                                StrokeThickness="1"
+                                Padding="14,12">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry Placeholder="ID da conta destino"
+                                   PlaceholderColor="#475569"
+                                   TextColor="White"
+                                   Keyboard="Numeric"
+                                   Text="{Binding ContaDestino}"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Valor -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{Binding LabelValor}"
+                               TextColor="#94a3b8"
+                               FontSize="13" />
+                        <Border BackgroundColor="#0f172a"
+                                Stroke="#334155"
+                                StrokeThickness="1"
+                                Padding="14,12">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry Placeholder="0,00"
+                                   PlaceholderColor="#475569"
+                                   TextColor="White"
+                                   Keyboard="Numeric"
+                                   Text="{Binding Valor}"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Descrição -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Descrição (opcional)"
+                               TextColor="#94a3b8"
+                               FontSize="13" />
+                        <Border BackgroundColor="#0f172a"
+                                Stroke="#334155"
+                                StrokeThickness="1"
+                                Padding="14,12">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry Placeholder="Ex: Pagamento aluguel"
+                                   PlaceholderColor="#475569"
+                                   TextColor="White"
+                                   Text="{Binding Descricao}"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- Erro -->
+                    <Label Text="{Binding ErrorMessage}"
+                           TextColor="#f87171"
+                           FontSize="13"
+                           IsVisible="{Binding HasError}"
+                           HorizontalOptions="Center" />
+
+                    <!-- Sucesso -->
+                    <Border BackgroundColor="#0f2a1a"
+                            Padding="12"
+                            StrokeThickness="0"
+                            IsVisible="{Binding HasSuccess}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Label Text="✅ Transação realizada com sucesso!"
+                               TextColor="#4ade80"
+                               FontSize="13"
+                               HorizontalOptions="Center" />
+                    </Border>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botão confirmar -->
+            <Button Text="Confirmar Transação"
+                    Command="{Binding ConfirmarCommand}"
+                    BackgroundColor="#00d4ff"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HeightRequest="52"
+                    CornerRadius="8"
+                    Margin="0,0,0,32" />
+
+            <!-- Loading -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               Color="#00d4ff"
+                               HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>
