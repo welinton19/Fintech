@@ -24,4 +24,24 @@
         ContentTemplate="{DataTemplate views:TransactionPage}"
         Route="TransactionPage" />
 
+    <ShellContent
+        Title="CryptoWallet"
+        ContentTemplate="{DataTemplate views:CryptoWalletPage}"
+        Route="CryptoWalletPage" />
+    
+    <ShellContent
+        Title="Account"
+        ContentTemplate="{DataTemplate views:AccountPage}"
+        Route="AccountPage" />
+    
+    <ShellContent
+        Title="UpdateProfile"
+        ContentTemplate="{DataTemplate views:UpdateProfilePage}"
+        Route="UpdateProfilePage" />
+    
+    <ShellContent
+        Title="PixKey"
+        ContentTemplate="{DataTemplate views:PixKeyPage}"
+        Route="PixKeyPage" />
+
 </Shell>

@@ -1,11 +1,332 @@
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Fintech_Mobile.Views.CryptoWalletPage"
-             Title="CryptoWalletPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Fintech_Mobile.Views.CryptoWalletPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title=""
+    BackgroundColor="#0f172a">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="0">
+
+            <!--  Header  -->
+            <Grid Margin="0,48,0,32">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Grid.Column="0"
+                    Margin="0,0,16,0"
+                    BackgroundColor="#1e293b"
+                    HeightRequest="40"
+                    StrokeThickness="0"
+                    WidthRequest="40">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding VoltarCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="←"
+                        TextColor="White"
+                        VerticalOptions="Center" />
+                </Border>
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="2"
+                    VerticalOptions="Center">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="Crypto Wallet"
+                        TextColor="White" />
+                    <Label
+                        FontSize="13"
+                        Text="Gerencie seus criptoativos"
+                        TextColor="#94a3b8" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!--  Card BTC  -->
+            <Border
+                Margin="0,0,0,16"
+                Padding="24"
+                BackgroundColor="#1e293b"
+                StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="16">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label
+                                FontSize="13"
+                                Text="Saldo Bitcoin"
+                                TextColor="#94a3b8" />
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="32"
+                                Text="{Binding SaldoBTC}"
+                                TextColor="White" />
+                        </VerticalStackLayout>
+
+                        <!--  Ícone BTC  -->
+                        <Border
+                            Grid.Column="1"
+                            BackgroundColor="#1a1a0f"
+                            HeightRequest="56"
+                            StrokeThickness="0"
+                            VerticalOptions="Center"
+                            WidthRequest="56">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="28" />
+                            </Border.StrokeShape>
+                            <Label
+                                FontSize="28"
+                                HorizontalOptions="Center"
+                                Text="₿"
+                                TextColor="#f7931a"
+                                VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+
+                    <!--  Valor em BRL  -->
+                    <Border
+                        Padding="12"
+                        BackgroundColor="#0f172a"
+                        StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Label
+                                Grid.Column="0"
+                                FontSize="12"
+                                Text="Valor em BRL"
+                                TextColor="#94a3b8"
+                                VerticalOptions="Center" />
+                            <Label
+                                Grid.Column="1"
+                                FontAttributes="Bold"
+                                FontSize="14"
+                                Text="{Binding ValorEmBRL}"
+                                TextColor="#4ade80"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!--  Endereço  -->
+                    <VerticalStackLayout Spacing="4">
+                        <Label
+                            FontSize="12"
+                            Text="Endereço da Carteira"
+                            TextColor="#94a3b8" />
+                        <Border
+                            Padding="12"
+                            BackgroundColor="#0f172a"
+                            Stroke="#334155"
+                            StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Label
+                                FontSize="11"
+                                Text="{Binding EnderecoCarteira}"
+                                TextColor="#00d4ff" />
+                        </Border>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  Ações  -->
+            <Grid Margin="0,0,0,24" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!--  Depositar  -->
+                <Border
+                    Grid.Column="0"
+                    Padding="16"
+                    BackgroundColor="#1e293b"
+                    StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding DepositarCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                        <Label
+                            FontSize="28"
+                            HorizontalOptions="Center"
+                            Text="⬇️" />
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalOptions="Center"
+                            Text="Depositar"
+                            TextColor="White" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!--  Converter  -->
+                <Border
+                    Grid.Column="1"
+                    Padding="16"
+                    BackgroundColor="#1e293b"
+                    StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ConverterCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="8">
+                        <Label
+                            FontSize="28"
+                            HorizontalOptions="Center"
+                            Text="🔄" />
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            HorizontalOptions="Center"
+                            Text="Converter"
+                            TextColor="White" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!--  Histórico  -->
+            <Label
+                Margin="0,0,0,12"
+                FontAttributes="Bold"
+                FontSize="16"
+                Text="Histórico Crypto"
+                TextColor="White" />
+
+            <Border
+                Margin="0,0,0,32"
+                Padding="16"
+                BackgroundColor="#1e293b"
+                StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="16">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Column="0"
+                            Margin="0,0,12,0"
+                            BackgroundColor="#0f2a1a"
+                            HeightRequest="40"
+                            StrokeThickness="0"
+                            WidthRequest="40">
+                            <Border.StrokeShape>
+                                <Ellipse />
+                            </Border.StrokeShape>
+                            <Label
+                                FontSize="18"
+                                HorizontalOptions="Center"
+                                Text="↓"
+                                TextColor="#4ade80"
+                                VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="2"
+                            VerticalOptions="Center">
+                            <Label
+                                FontSize="14"
+                                Text="Depósito BTC"
+                                TextColor="White" />
+                            <Label
+                                FontSize="11"
+                                Text="Hoje, 10:00"
+                                TextColor="#94a3b8" />
+                        </VerticalStackLayout>
+                        <Label
+                            Grid.Column="2"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            Text="+ ₿0.00100"
+                            TextColor="#4ade80"
+                            VerticalOptions="Center" />
+                    </Grid>
+
+                    <BoxView BackgroundColor="#334155" HeightRequest="1" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Column="0"
+                            Margin="0,0,12,0"
+                            BackgroundColor="#2a0f0f"
+                            HeightRequest="40"
+                            StrokeThickness="0"
+                            WidthRequest="40">
+                            <Border.StrokeShape>
+                                <Ellipse />
+                            </Border.StrokeShape>
+                            <Label
+                                FontSize="18"
+                                HorizontalOptions="Center"
+                                Text="↑"
+                                TextColor="#f87171"
+                                VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="2"
+                            VerticalOptions="Center">
+                            <Label
+                                FontSize="14"
+                                Text="Conversão BTC → BRL"
+                                TextColor="White" />
+                            <Label
+                                FontSize="11"
+                                Text="Ontem, 15:30"
+                                TextColor="#94a3b8" />
+                        </VerticalStackLayout>
+                        <Label
+                            Grid.Column="2"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            Text="- ₿0.00050"
+                            TextColor="#f87171"
+                            VerticalOptions="Center" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

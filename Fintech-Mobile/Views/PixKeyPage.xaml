@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Fintech_Mobile.Views.PixKeyPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title=""
+    BackgroundColor="#0f172a">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="0">
+
+            <!--  Header  -->
+            <Grid Margin="0,48,0,32">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Grid.Column="0"
+                    Margin="0,0,16,0"
+                    BackgroundColor="#1e293b"
+                    HeightRequest="40"
+                    StrokeThickness="0"
+                    WidthRequest="40">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding VoltarCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="←"
+                        TextColor="White"
+                        VerticalOptions="Center" />
+                </Border>
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="2"
+                    VerticalOptions="Center">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="Chaves Pix"
+                        TextColor="White" />
+                    <Label
+                        FontSize="13"
+                        Text="Gerencie suas chaves"
+                        TextColor="#94a3b8" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!--  Formulário nova chave  -->
+            <Border
+                Margin="0,0,0,20"
+                Padding="20"
+                BackgroundColor="#1e293b"
+                StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="16">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="Cadastrar Nova Chave"
+                        TextColor="White" />
+
+                    <!--  Tipo  -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            FontSize="13"
+                            Text="Tipo de Chave"
+                            TextColor="#94a3b8" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!--  CPF  -->
+                            <Button
+                                Grid.Column="0"
+                                BackgroundColor="{Binding CorFundoCPF}"
+                                BorderColor="{Binding CorBordaCPF}"
+                                BorderWidth="2"
+                                Command="{Binding SelecionarCPFCommand}"
+                                CornerRadius="8"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                HeightRequest="44"
+                                Text="CPF"
+                                TextColor="White" />
+
+                            <Button
+                                Grid.Column="1"
+                                BackgroundColor="{Binding CorFundoEmail}"
+                                BorderColor="{Binding CorBordaEmail}"
+                                BorderWidth="2"
+                                Command="{Binding SelecionarEmailCommand}"
+                                CornerRadius="8"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                HeightRequest="44"
+                                Text="Email"
+                                TextColor="White" />
+
+                            <Button
+                                Grid.Column="2"
+                                BackgroundColor="{Binding CorFundoTelefone}"
+                                BorderColor="{Binding CorBordaTelefone}"
+                                BorderWidth="2"
+                                Command="{Binding SelecionarTelefoneCommand}"
+                                CornerRadius="8"
+                                FontAttributes="Bold"
+                                FontSize="12"
+                                HeightRequest="44"
+                                Text="Tel"
+                                TextColor="White" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!--  Valor  -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            FontSize="13"
+                            Text="{Binding LabelChave}"
+                            TextColor="#94a3b8" />
+                        <Border
+                            Padding="14,12"
+                            BackgroundColor="#0f172a"
+                            Stroke="#334155"
+                            StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry
+                                BackgroundColor="Transparent"
+                                Placeholder="{Binding PlaceholderChave}"
+                                PlaceholderColor="#475569"
+                                Text="{Binding ValorChave}"
+                                TextColor="White" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!--  Erro  -->
+                    <Label
+                        FontSize="13"
+                        HorizontalOptions="Center"
+                        IsVisible="{Binding HasError}"
+                        Text="{Binding ErrorMessage}"
+                        TextColor="#f87171" />
+
+                    <!--  Sucesso  -->
+                    <Label
+                        FontSize="13"
+                        HorizontalOptions="Center"
+                        IsVisible="{Binding HasSuccess}"
+                        Text="✅ Chave cadastrada com sucesso!"
+                        TextColor="#4ade80" />
+
+                    <Button
+                        BackgroundColor="#00d4ff"
+                        Command="{Binding CadastrarCommand}"
+                        CornerRadius="8"
+                        FontAttributes="Bold"
+                        HeightRequest="48"
+                        Text="Cadastrar Chave"
+                        TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!--  Chaves cadastradas  -->
+            <Label
+                Margin="0,0,0,12"
+                FontAttributes="Bold"
+                FontSize="16"
+                Text="Chaves Cadastradas"
+                TextColor="White" />
+
+            <Border
+                Margin="0,0,0,32"
+                Padding="16"
+                BackgroundColor="#1e293b"
+                StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Grid.Column="0"
+                            Margin="0,0,12,0"
+                            BackgroundColor="#0f3460"
+                            HeightRequest="40"
+                            StrokeThickness="0"
+                            WidthRequest="40">
+                            <Border.StrokeShape>
+                                <Ellipse />
+                            </Border.StrokeShape>
+                            <Label
+                                FontSize="16"
+                                HorizontalOptions="Center"
+                                Text="@"
+                                TextColor="#00d4ff"
+                                VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="2"
+                            VerticalOptions="Center">
+                            <Label
+                                FontSize="11"
+                                Text="Email"
+                                TextColor="#94a3b8" />
+                            <Label
+                                FontSize="13"
+                                Text="nenem@gmail.com"
+                                TextColor="White" />
+                        </VerticalStackLayout>
+                        <Label
+                            Grid.Column="2"
+                            FontSize="20"
+                            Text="🗑"
+                            VerticalOptions="Center" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

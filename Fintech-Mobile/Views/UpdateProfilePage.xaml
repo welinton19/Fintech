@@ -1,11 +1,225 @@
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Fintech_Mobile.Views.UpdateProfilePage"
-             Title="UpdateProfilePage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Fintech_Mobile.Views.UpdateProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title=""
+    BackgroundColor="#0f172a">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="0">
+
+            <!--  Header  -->
+            <Grid Margin="0,48,0,32">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Grid.Column="0"
+                    Margin="0,0,16,0"
+                    BackgroundColor="#1e293b"
+                    HeightRequest="40"
+                    StrokeThickness="0"
+                    WidthRequest="40">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding VoltarCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="←"
+                        TextColor="White"
+                        VerticalOptions="Center" />
+                </Border>
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="2"
+                    VerticalOptions="Center">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="Atualizar Cadastro"
+                        TextColor="White" />
+                    <Label
+                        FontSize="13"
+                        Text="Edite seus dados pessoais"
+                        TextColor="#94a3b8" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!--  Avatar  -->
+            <Border
+                Margin="0,0,0,32"
+                BackgroundColor="#00d4ff"
+                HeightRequest="80"
+                HorizontalOptions="Center"
+                StrokeThickness="0"
+                WidthRequest="80">
+                <Border.StrokeShape>
+                    <Ellipse />
+                </Border.StrokeShape>
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="36"
+                    HorizontalOptions="Center"
+                    Text="W"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+            </Border>
+
+            <!--  Formulário  -->
+            <Border
+                Margin="0,0,0,16"
+                Padding="20"
+                BackgroundColor="#1e293b"
+                StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="20">
+
+                    <!--  Nome  -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            FontSize="13"
+                            Text="Nome Completo"
+                            TextColor="#94a3b8" />
+                        <Border
+                            Padding="14,12"
+                            BackgroundColor="#0f172a"
+                            Stroke="#334155"
+                            StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry
+                                BackgroundColor="Transparent"
+                                Text="{Binding Nome}"
+                                TextColor="White" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!--  Email  -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            FontSize="13"
+                            Text="E-mail"
+                            TextColor="#94a3b8" />
+                        <Border
+                            Padding="14,12"
+                            BackgroundColor="#0f172a"
+                            Stroke="#334155"
+                            StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry
+                                BackgroundColor="Transparent"
+                                Keyboard="Email"
+                                Text="{Binding Email}"
+                                TextColor="White" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!--  Telefone  -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            FontSize="13"
+                            Text="Telefone"
+                            TextColor="#94a3b8" />
+                        <Border
+                            Padding="14,12"
+                            BackgroundColor="#0f172a"
+                            Stroke="#334155"
+                            StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry
+                                BackgroundColor="Transparent"
+                                Keyboard="Telephone"
+                                Text="{Binding Telefone}"
+                                TextColor="White" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!--  Cidade  -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            FontSize="13"
+                            Text="Cidade"
+                            TextColor="#94a3b8" />
+                        <Border
+                            Padding="14,12"
+                            BackgroundColor="#0f172a"
+                            Stroke="#334155"
+                            StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry
+                                BackgroundColor="Transparent"
+                                Text="{Binding Cidade}"
+                                TextColor="White" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!--  Estado  -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label
+                            FontSize="13"
+                            Text="Estado"
+                            TextColor="#94a3b8" />
+                        <Border
+                            Padding="14,12"
+                            BackgroundColor="#0f172a"
+                            Stroke="#334155"
+                            StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Entry
+                                BackgroundColor="Transparent"
+                                Text="{Binding Estado}"
+                                TextColor="White" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!--  Erro  -->
+                    <Label
+                        FontSize="13"
+                        HorizontalOptions="Center"
+                        IsVisible="{Binding HasError}"
+                        Text="{Binding ErrorMessage}"
+                        TextColor="#f87171" />
+
+                    <!--  Sucesso  -->
+                    <Label
+                        FontSize="13"
+                        HorizontalOptions="Center"
+                        IsVisible="{Binding HasSuccess}"
+                        Text="✅ Dados atualizados com sucesso!"
+                        TextColor="#4ade80" />
+
+                    <Button
+                        BackgroundColor="#00d4ff"
+                        Command="{Binding SalvarCommand}"
+                        CornerRadius="8"
+                        FontAttributes="Bold"
+                        HeightRequest="52"
+                        Text="Salvar Alterações"
+                        TextColor="White" />
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

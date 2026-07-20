@@ -1,11 +1,181 @@
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Fintech_Mobile.Views.AccountPage"
-             Title="AccountPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Fintech_Mobile.Views.AccountPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title=""
+    BackgroundColor="#0f172a">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="0">
+
+            <!--  Header  -->
+            <Grid Margin="0,48,0,32">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Grid.Column="0"
+                    Margin="0,0,16,0"
+                    BackgroundColor="#1e293b"
+                    HeightRequest="40"
+                    StrokeThickness="0"
+                    WidthRequest="40">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="20" />
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding VoltarCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="←"
+                        TextColor="White"
+                        VerticalOptions="Center" />
+                </Border>
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="2"
+                    VerticalOptions="Center">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        Text="Minha Conta"
+                        TextColor="White" />
+                    <Label
+                        FontSize="13"
+                        Text="Dados da sua conta digital"
+                        TextColor="#94a3b8" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!--  Loading  -->
+            <ActivityIndicator
+                Margin="0,40,0,0"
+                HorizontalOptions="Center"
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="#00d4ff" />
+
+            <!--  Sem conta  -->
+            <VerticalStackLayout
+                Margin="0,40,0,0"
+                HorizontalOptions="Center"
+                IsVisible="{Binding SemConta}"
+                Spacing="24">
+                <Label
+                    FontSize="64"
+                    HorizontalOptions="Center"
+                    Text="🏦" />
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Text="Você ainda não possui uma conta digital"
+                    TextColor="White" />
+                <Label
+                    FontSize="13"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Text="Crie sua conta e comece a movimentar!"
+                    TextColor="#94a3b8" />
+                <Button
+                    BackgroundColor="#00d4ff"
+                    Command="{Binding CriarContaCommand}"
+                    CornerRadius="8"
+                    FontAttributes="Bold"
+                    HeightRequest="52"
+                    Text="Criar Minha Conta"
+                    TextColor="White" />
+            </VerticalStackLayout>
+
+            <!--  Com conta  -->
+            <VerticalStackLayout IsVisible="{Binding TemConta}" Spacing="16">
+
+                <!--  Card saldo  -->
+                <Border
+                    Padding="24"
+                    BackgroundColor="#1e293b"
+                    StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="16" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="12">
+                        <Label
+                            FontSize="13"
+                            Text="Saldo Disponível"
+                            TextColor="#94a3b8" />
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="36"
+                            Text="{Binding Saldo}"
+                            TextColor="White" />
+                        <BoxView BackgroundColor="#334155" HeightRequest="1" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label
+                                    FontSize="11"
+                                    Text="Agência"
+                                    TextColor="#94a3b8" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Text="{Binding Agencia}"
+                                    TextColor="White" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label
+                                    FontSize="11"
+                                    Text="Conta"
+                                    TextColor="#94a3b8" />
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Text="{Binding NumeroConta}"
+                                    TextColor="White" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!--  Ações  -->
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Button
+                        Grid.Column="0"
+                        BackgroundColor="#1e293b"
+                        Command="{Binding TransferirCommand}"
+                        CornerRadius="8"
+                        FontSize="13"
+                        HeightRequest="48"
+                        Text="💸 Transferir"
+                        TextColor="White" />
+
+                    <Button
+                        Grid.Column="1"
+                        BackgroundColor="#1e293b"
+                        Command="{Binding AtualizarCommand}"
+                        CornerRadius="8"
+                        FontSize="13"
+                        HeightRequest="48"
+                        Text="✏️ Atualizar"
+                        TextColor="White" />
+                </Grid>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
