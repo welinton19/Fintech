@@ -1,44 +1,54 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-
+﻿using System.Windows.Input;
 namespace Fintech_Mobile.ViewModels;
 
 public partial class LoginViewModel : ObservableObject
 {
-    [ObservableProperty]
-    private string email = string.Empty;
+    private readonly AuthService _authService;
 
-    [ObservableProperty]
-    private string password = string.Empty;
+    public LoginViewModel(AuthService authService)
+    {
+        _authService = authService;
+    }
 
-    [ObservableProperty]
-    private string errorMessage = string.Empty;
+    [ObservableProperty] private string email = string.Empty;
+    [ObservableProperty] private string password = string.Empty;
+    [ObservableProperty] private string errorMessage = string.Empty;
+    [ObservableProperty] private bool isLoading = false;
+    [ObservableProperty] private bool hasError = false;
 
-    [ObservableProperty]
-    private bool isLoading = false;
-
-    [ObservableProperty]
-    private bool hasError = false;
+    
+    
 
     [RelayCommand]
     private async Task Login()
     {
-        
-        IsLoading = true;
         HasError = false;
+        IsLoading = true;
 
         try
         {
-            // futuramente chama a API
-            await Task.Delay(1500);
+            
+            var result = await _authService.LoginAsync(new LoginRequest
+            {
+                Email = Email,
+                Password = Password
+            });
 
-            if (Email == "teste@fintech.com" && Password == "123456")
-            await Shell.Current.GoToAsync("//HomePage");
+            if (result != null)
+            {
+                
+                await Shell.Current.GoToAsync("//HomePage");
+            }
             else
             {
                 ErrorMessage = "Email ou senha inválidos.";
                 HasError = true;
             }
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = "Erro ao conectar com o servidor.";
+            HasError = true;
         }
         finally
         {
@@ -49,7 +59,6 @@ public partial class LoginViewModel : ObservableObject
     [RelayCommand]
     private async Task NavegarCadastro()
     {
-        await Shell.Current.GoToAsync("//CadastroPage");
+        await Shell.Current.GoToAsync("CadastroPage");
     }
 }
-
